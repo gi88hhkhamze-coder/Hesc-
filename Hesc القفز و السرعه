@@ -1,0 +1,93 @@
+-- إنشاء الحاوية الرئيسية
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "HescUI"
+ScreenGui.Parent = game.CoreGui 
+
+-- 1. نص البداية الملون (Hesc) مع تأثير سرعة الألوان
+local Title = Instance.new("TextLabel", ScreenGui)
+Title.Size = UDim2.new(0, 300, 0, 100)
+Title.Position = UDim2.new(0.5, -150, 0.5, -50)
+Title.Text = "Hesc"
+Title.BackgroundTransparency = 1
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 80
+Title.Parent = ScreenGui
+
+-- وظيفة تغيير الألوان بسرعة
+local RunService = game:GetService("RunService")
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local hue = tick() % 2 / 2 -- سرعة التغير تعتمد على هذا الرقم (كلما قل زادت السرعة)
+    Title.TextColor3 = Color3.fromHSV(hue, 1, 1)
+end)
+
+task.wait(3)
+connection:Disconnect() -- إيقاف تحديث اللون عند اختفاء النص
+Title:Destroy()
+
+-- 2. واجهة التحكم (Menu)
+local Frame = Instance.new("Frame", ScreenGui)
+Frame.Size = UDim2.new(0, 220, 0, 250)
+Frame.Position = UDim2.new(0.5, -110, 0.5, -125)
+Frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+Frame.Active = true
+Frame.Draggable = true 
+
+-- خانة السرعة
+local SpeedInput = Instance.new("TextBox", Frame)
+SpeedInput.Size = UDim2.new(0.8, 0, 0.15, 0)
+SpeedInput.Position = UDim2.new(0.1, 0, 0.1, 0)
+SpeedInput.PlaceholderText = "اكتب سرعتك"
+
+local SpeedBtn = Instance.new("TextButton", Frame)
+SpeedBtn.Size = UDim2.new(0.8, 0, 0.15, 0)
+SpeedBtn.Position = UDim2.new(0.1, 0, 0.28, 0)
+SpeedBtn.Text = "تطبيق السرعة"
+SpeedBtn.BackgroundColor3 = Color3.fromRGB(0, 150, 255)
+SpeedBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+-- خانة القفز
+local JumpInput = Instance.new("TextBox", Frame)
+JumpInput.Size = UDim2.new(0.8, 0, 0.15, 0)
+JumpInput.Position = UDim2.new(0.1, 0, 0.55, 0)
+JumpInput.PlaceholderText = "اكتب قوة القفز"
+
+local JumpBtn = Instance.new("TextButton", Frame)
+JumpBtn.Size = UDim2.new(0.8, 0, 0.15, 0)
+JumpBtn.Position = UDim2.new(0.1, 0, 0.73, 0)
+JumpBtn.Text = "تطبيق القفز"
+JumpBtn.BackgroundColor3 = Color3.fromRGB(0, 150, 255)
+JumpBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+-- الوظائف
+SpeedBtn.MouseButton1Click:Connect(function()
+    local char = game.Players.LocalPlayer.Character
+    if char and char:FindFirstChild("Humanoid") then
+        if tonumber(SpeedInput.Text) then char.Humanoid.WalkSpeed = tonumber(SpeedInput.Text) end
+    end
+end)
+
+JumpBtn.MouseButton1Click:Connect(function()
+    local char = game.Players.LocalPlayer.Character
+    if char and char:FindFirstChild("Humanoid") then
+        if tonumber(JumpInput.Text) then char.Humanoid.JumpPower = tonumber(JumpInput.Text) end
+    end
+end)
+
+-- 3. زر التبديل الدائري (H)
+local ToggleBtn = Instance.new("TextButton", ScreenGui)
+ToggleBtn.Size = UDim2.new(0, 50, 0, 50)
+ToggleBtn.Position = UDim2.new(0, 20, 0, 20)
+ToggleBtn.Text = "H"
+ToggleBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+ToggleBtn.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+ToggleBtn.Font = Enum.Font.GothamBold
+ToggleBtn.TextSize = 25
+ToggleBtn.Active = true
+ToggleBtn.Draggable = true
+Instance.new("UICorner", ToggleBtn).CornerRadius = UDim.new(1, 0)
+
+ToggleBtn.MouseButton1Click:Connect(function()
+    Frame.Visible = not Frame.Visible
+end)
+
