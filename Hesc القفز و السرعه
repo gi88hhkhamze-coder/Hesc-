@@ -3,7 +3,9 @@ local ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name = "HescUI"
 ScreenGui.Parent = game.CoreGui 
 
--- 1. نص البداية الملون (Hesc) مع تأثير سرعة الألوان
+local RunService = game:GetService("RunService")
+
+-- 1. نص البداية الملون (Hesc)
 local Title = Instance.new("TextLabel", ScreenGui)
 Title.Size = UDim2.new(0, 300, 0, 100)
 Title.Position = UDim2.new(0.5, -150, 0.5, -50)
@@ -13,16 +15,15 @@ Title.Font = Enum.Font.GothamBold
 Title.TextSize = 80
 Title.Parent = ScreenGui
 
--- وظيفة تغيير الألوان بسرعة
-local RunService = game:GetService("RunService")
+-- تأثير التلوين السريع للنص
 local connection
 connection = RunService.RenderStepped:Connect(function()
-    local hue = tick() % 2 / 2 -- سرعة التغير تعتمد على هذا الرقم (كلما قل زادت السرعة)
+    local hue = tick() % 2 / 2
     Title.TextColor3 = Color3.fromHSV(hue, 1, 1)
 end)
 
 task.wait(3)
-connection:Disconnect() -- إيقاف تحديث اللون عند اختفاء النص
+connection:Disconnect()
 Title:Destroy()
 
 -- 2. واجهة التحكم (Menu)
@@ -33,7 +34,6 @@ Frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
 Frame.Active = true
 Frame.Draggable = true 
 
--- خانة السرعة
 local SpeedInput = Instance.new("TextBox", Frame)
 SpeedInput.Size = UDim2.new(0.8, 0, 0.15, 0)
 SpeedInput.Position = UDim2.new(0.1, 0, 0.1, 0)
@@ -46,7 +46,6 @@ SpeedBtn.Text = "تطبيق السرعة"
 SpeedBtn.BackgroundColor3 = Color3.fromRGB(0, 150, 255)
 SpeedBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 
--- خانة القفز
 local JumpInput = Instance.new("TextBox", Frame)
 JumpInput.Size = UDim2.new(0.8, 0, 0.15, 0)
 JumpInput.Position = UDim2.new(0.1, 0, 0.55, 0)
@@ -74,7 +73,7 @@ JumpBtn.MouseButton1Click:Connect(function()
     end
 end)
 
--- 3. زر التبديل الدائري (H)
+-- 3. زر التبديل الدائري (H) مع تأثير التلوين السريع
 local ToggleBtn = Instance.new("TextButton", ScreenGui)
 ToggleBtn.Size = UDim2.new(0, 50, 0, 50)
 ToggleBtn.Position = UDim2.new(0, 20, 0, 20)
@@ -87,7 +86,12 @@ ToggleBtn.Active = true
 ToggleBtn.Draggable = true
 Instance.new("UICorner", ToggleBtn).CornerRadius = UDim.new(1, 0)
 
+-- تأثير التلوين السريع للزر
+RunService.RenderStepped:Connect(function()
+    local hue = tick() % 2 / 2
+    ToggleBtn.BackgroundColor3 = Color3.fromHSV(hue, 1, 1)
+end)
+
 ToggleBtn.MouseButton1Click:Connect(function()
     Frame.Visible = not Frame.Visible
 end)
-
